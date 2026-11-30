@@ -1,0 +1,30 @@
+name: Update contribution breakout
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/breakout.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * *"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cyprieng/github-breakout@v1
+        with:
+          github_username: tranthanh-riu
+          output_path: ./breakout
+      - name: Save generated images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add breakout/light.svg breakout/dark.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Update contribution breakout"
+            git push
+          fi
