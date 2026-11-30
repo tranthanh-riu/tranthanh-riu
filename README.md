@@ -24,7 +24,6 @@
   </table>
 </div>
 
-<!-- Remove this opening comment line and the closing line after the first successful Breakout run.
 <h3 align="center">🎮 Contribution Breakout</h3>
 
 <p align="center">
@@ -33,4 +32,3 @@
     <img width="95%" src="./breakout/light.svg" alt="Animated GitHub contribution calendar" />
   </picture>
 </p>
--->
